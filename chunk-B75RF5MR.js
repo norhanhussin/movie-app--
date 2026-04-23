@@ -1,0 +1,1 @@
+import{Aa as n,Pa as t,Qa as o,ab as s}from"./chunk-FCPVG3MP.js";var i=class a{static \u0275fac=function(e){return new(e||a)};static \u0275cmp=n({type:a,selectors:[["app-manage-movies"]],decls:2,vars:0,template:function(e,p){e&1&&(t(0,"p"),s(1,"manage-movies works!"),o())},encapsulation:2})};export{i as ManageMovies};

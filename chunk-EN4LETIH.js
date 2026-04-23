@@ -1,0 +1,1 @@
+import{Aa as t,Pa as n,Qa as a,ab as r}from"./chunk-FCPVG3MP.js";var o=class s{static \u0275fac=function(e){return new(e||s)};static \u0275cmp=t({type:s,selectors:[["app-users"]],decls:2,vars:0,template:function(e,p){e&1&&(n(0,"p"),r(1,"users works!"),a())},encapsulation:2})};export{o as Users};
