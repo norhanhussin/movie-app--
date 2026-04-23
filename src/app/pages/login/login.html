@@ -1,0 +1,50 @@
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0a0a0a;">
+  <div style="background: #141414; border: 1px solid #222; border-radius: 8px; padding: 40px; width: 100%; max-width: 420px;">
+
+    <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px; margin-bottom: 8px;">LOGIN</h2>
+    <p style="color: #aaa; font-size: 14px; margin-bottom: 32px;">Welcome back to MovieApp</p>
+
+    <div *ngIf="errorMessage()" style="background: #1a0000; border: 1px solid #e50914; padding: 12px; border-radius: 4px; color: #e50914; font-size: 14px; margin-bottom: 20px;">
+      {{ errorMessage() }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; font-size: 13px; color: #aaa; margin-bottom: 8px;">Email</label>
+        <input type="email" formControlName="email" placeholder="your@email.com" style="
+          width: 100%; background: #0a0a0a; border: 1px solid #333;
+          border-radius: 4px; padding: 12px; color: white; font-size: 14px;
+        ">
+        <div *ngIf="email?.invalid && (email?.dirty || isSubmitted())" style="color: #e50914; font-size: 12px; margin-top: 4px;">
+          <span *ngIf="email?.errors?.['required']">Email is required</span>
+          <span *ngIf="email?.errors?.['email']">Enter a valid email</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 32px;">
+        <label style="display: block; font-size: 13px; color: #aaa; margin-bottom: 8px;">Password</label>
+        <input type="password" formControlName="password" placeholder="••••••••" style="
+          width: 100%; background: #0a0a0a; border: 1px solid #333;
+          border-radius: 4px; padding: 12px; color: white; font-size: 14px;
+        ">
+        <div *ngIf="password?.invalid && (password?.dirty || isSubmitted())" style="color: #e50914; font-size: 12px; margin-top: 4px;">
+          <span *ngIf="password?.errors?.['required']">Password is required</span>
+          <span *ngIf="password?.errors?.['minlength']">Min 6 characters</span>
+        </div>
+      </div>
+
+      <button type="submit" style="
+        width: 100%; background: #e50914; color: white;
+        border: none; padding: 14px; border-radius: 4px;
+        font-size: 15px; font-weight: 500; cursor: pointer;
+      ">Login</button>
+
+      <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #aaa;">
+        Don't have an account?
+        <a routerLink="/register" style="color: #e50914;">Register</a>
+      </p>
+
+    </form>
+  </div>
+</div>

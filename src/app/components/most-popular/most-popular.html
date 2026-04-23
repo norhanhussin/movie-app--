@@ -1,0 +1,42 @@
+<section style="padding: 40px;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 32px;">
+    <div style="width: 4px; height: 28px; background: #e50914; border-radius: 2px;"></div>
+    <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px;">MOST POPULAR</h2>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+    <div *ngFor="let movie of popularMovies(); let i = index" style="
+      background: #141414;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #222;
+      position: relative;
+    ">
+      <div style="
+        position: absolute; top: 10px; left: 10px;
+        background: #e50914;
+        color: white;
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 20px;
+        width: 32px; height: 32px;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+      ">{{ i + 1 }}</div>
+      <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title"
+        style="width: 100%; aspect-ratio: 2/3; object-fit: cover;">
+      <div style="padding: 12px;">
+        <h3 style="font-size: 13px; font-weight: 500; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ movie.title }}</h3>
+        <span style="color: #f5c518; font-size: 12px;">★ {{ movie.vote_average | number:'1.1-1' }}</span>
+        <a [routerLink]="['/movies', movie.id]" style="
+          display: block; margin-top: 10px;
+          border: 1px solid #333;
+          color: white;
+          text-align: center;
+          padding: 8px;
+          border-radius: 4px;
+          font-size: 12px;
+        ">View Details</a>
+      </div>
+    </div>
+  </div>
+</section>

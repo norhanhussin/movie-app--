@@ -1,0 +1,48 @@
+<div style="padding: 40px;">
+  <h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: 2px; margin-bottom: 8px;">ALL MOVIES</h1>
+  <p style="color: #aaa; margin-bottom: 32px;">Browse our full collection</p>
+
+  <div *ngIf="movieService.isLoading()" style="text-align: center; padding: 60px;">
+    <div style="width: 40px; height: 40px; border: 3px solid #333; border-top-color: #e50914; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px;"></div>
+    <p style="color: #aaa;">Loading movies...</p>
+  </div>
+
+  <div *ngIf="movieService.error()" style="background: #1a0000; border: 1px solid #e50914; padding: 16px; border-radius: 8px; color: #e50914;">
+    {{ movieService.error() }}
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px;" *ngIf="!movieService.isLoading()">
+    <div *ngFor="let movie of movieService.movies()" style="
+      background: #141414;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #222;
+      transition: transform 0.2s;
+      cursor: pointer;
+    " onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+      <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title"
+        style="width: 100%; aspect-ratio: 2/3; object-fit: cover;">
+      <div style="padding: 12px;">
+        <h3 style="font-size: 14px; font-weight: 500; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ movie.title }}</h3>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="color: #aaa; font-size: 12px;">{{ movie.release_date | date:'yyyy' }}</span>
+          <span style="color: #f5c518; font-size: 12px; font-weight: 500;">★ {{ movie.vote_average | number:'1.1-1' }}</span>
+        </div>
+        <a [routerLink]="['/movies', movie.id]" style="
+          display: block;
+          margin-top: 10px;
+          background: #e50914;
+          color: white;
+          text-align: center;
+          padding: 8px;
+          border-radius: 4px;
+          font-size: 13px;
+        ">View Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>

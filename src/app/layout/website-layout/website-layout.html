@@ -1,0 +1,46 @@
+<nav style="
+  position: sticky; top: 0; z-index: 100;
+  background: #000000ee;
+  backdrop-filter: blur(10px);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #222;
+">
+  <span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #e50914; letter-spacing: 2px;">
+    MOVIEAPP
+  </span>
+  <div style="display: flex; gap: 32px; align-items: center;">
+    <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" style="font-size: 14px; color: #aaa;">Home</a>
+    <a routerLink="/movies" routerLinkActive="active-link" style="font-size: 14px; color: #aaa;">Movies</a>
+    <a routerLink="/about" routerLinkActive="active-link" style="font-size: 14px; color: #aaa;">About</a>
+    <a routerLink="/contact" routerLinkActive="active-link" style="font-size: 14px; color: #aaa;">Contact</a>
+
+    <!-- لو مش logged in -->
+    <ng-container *ngIf="!authService.isLoggedIn()">
+      <a routerLink="/register" style="border: 1px solid #444; color: white; padding: 8px 20px; border-radius: 4px; font-size: 14px;">Register</a>
+      <a routerLink="/login" style="background: #e50914; color: white; padding: 8px 20px; border-radius: 4px; font-size: 14px;">Login</a>
+    </ng-container>
+
+    <!-- لو logged in -->
+    <ng-container *ngIf="authService.isLoggedIn()">
+      <span style="color: #aaa; font-size: 14px;">👋 {{ authService.currentUser()?.name }}</span>
+      <button (click)="authService.logout()" style="
+        background: transparent; border: 1px solid #e50914;
+        color: #e50914; padding: 8px 20px; border-radius: 4px;
+        font-size: 14px; cursor: pointer;
+      ">Logout</button>
+    </ng-container>
+
+    <a routerLink="/dashboard" style="border: 1px solid #444; color: white; padding: 8px 20px; border-radius: 4px; font-size: 14px;">Dashboard</a>
+  </div>
+</nav>
+
+<div style="min-height: calc(100vh - 120px);">
+  <router-outlet></router-outlet>
+</div>
+
+<footer style="background: #0d0d0d; border-top: 1px solid #222; text-align: center; padding: 24px; color: #555; font-size: 13px;">
+  © 2024 MOVIEAPP. All rights reserved.
+</footer>

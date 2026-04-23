@@ -1,0 +1,33 @@
+<div class="container mt-4">
+
+  <!-- Loading -->
+  <div *ngIf="isLoading()" class="text-center my-5">
+    <div class="spinner-border text-danger" role="status"></div>
+    <p>Loading...</p>
+  </div>
+
+  <div *ngIf="movie()">
+    <a routerLink="/movies" class="btn btn-secondary mb-3">← Back to Movies</a>
+    <div class="card shadow">
+      <div class="row g-0">
+        <div class="col-md-4">
+          <img
+            [src]="'https://image.tmdb.org/t/p/w500' + movie().poster_path"
+            [alt]="movie().title"
+            class="img-fluid rounded-start"
+            style="height: 100%; object-fit: cover;">
+        </div>
+        <div class="col-md-8">
+          <div class="card-body p-4">
+            <h1>{{ movie().title }}</h1>
+            <p>📅 <strong>Release Date:</strong> {{ movie().release_date }}</p>
+            <p>⭐ <strong>Rating:</strong> {{ movie().vote_average | number:'1.1-1' }} / 10</p>
+            <p>🗣️ <strong>Language:</strong> {{ movie().original_language | uppercase }}</p>
+            <p>📖 {{ movie().overview }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
